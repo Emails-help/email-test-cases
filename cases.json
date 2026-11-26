@@ -1,0 +1,63 @@
+[
+  {
+    "id": "MX-001",
+    "title": "Explicit refusal",
+    "input": {
+      "dns": "NOERROR",
+      "mx": [
+        "0 ."
+      ]
+    },
+    "expected": "Domain declares it accepts no mail.",
+    "reference": "https://www.rfc-editor.org/rfc/rfc7505#section-3"
+  },
+  {
+    "id": "MX-002",
+    "title": "No MX, address available",
+    "input": {
+      "dns": "NOERROR",
+      "mx": [],
+      "a": [
+        "192.0.2.8"
+      ]
+    },
+    "expected": "Attempt implicit MX delivery to the address. Acceptance is unknown.",
+    "reference": "https://www.rfc-editor.org/rfc/rfc5321#section-5.1"
+  },
+  {
+    "id": "MX-003",
+    "title": "A route is published",
+    "input": {
+      "dns": "NOERROR",
+      "mx": [
+        "10 mail.example.test."
+      ],
+      "exchange_a": [
+        "192.0.2.8"
+      ]
+    },
+    "expected": "A mail route is published. Existence of an individual mailbox is unknown.",
+    "reference": "https://www.rfc-editor.org/rfc/rfc5321#section-5.1"
+  },
+  {
+    "id": "MX-004",
+    "title": "Lookup timed out",
+    "input": {
+      "dns": "TIMEOUT"
+    },
+    "expected": "Temporary lookup failure. Retry later; domain status is unknown.",
+    "reference": "https://www.rfc-editor.org/rfc/rfc5321#section-5.1"
+  },
+  {
+    "id": "AUTH-001",
+    "title": "Authenticated mail in spam",
+    "input": {
+      "spf": "pass",
+      "dkim": "pass",
+      "dmarc": "pass",
+      "observed_folder": "spam"
+    },
+    "expected": "Authentication passed. The observed placement is spam; the filter’s reason cannot be inferred from authentication alone.",
+    "reference": "https://support.google.com/mail/answer/81126"
+  }
+]
