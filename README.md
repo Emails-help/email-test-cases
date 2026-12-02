@@ -17,6 +17,8 @@ A DNS lookup succeeds, returns no MX records, and returns an IPv4 address. What 
 | [MX-002](https://www.rfc-editor.org/rfc/rfc5321#section-5.1) | No MX, address available | Attempt implicit MX delivery to the address. Acceptance is unknown. |
 | [MX-003](https://www.rfc-editor.org/rfc/rfc5321#section-5.1) | A route is published | A mail route is published. Existence of an individual mailbox is unknown. |
 | [MX-004](https://www.rfc-editor.org/rfc/rfc5321#section-5.1) | Lookup timed out | Temporary lookup failure. Retry later; domain status is unknown. |
+| [MX-005](https://www.rfc-editor.org/rfc/rfc5321#section-5.1) | Parent has MX, subdomain has nothing | No mail route for the subdomain. The parent's MX does not apply. |
+| [MX-006](https://www.rfc-editor.org/rfc/rfc5321#section-5.1) | Subdomain has its own address, parent has MX | Attempt implicit MX delivery to the subdomain's own address. Acceptance is unknown. |
 | [AUTH-001](https://support.google.com/mail/answer/81126) | Authenticated mail in spam | Authentication passed. The observed placement is spam; the filter’s reason cannot be inferred from authentication alone. |
 
 ### Use the fixtures
