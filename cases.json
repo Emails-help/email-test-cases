@@ -49,6 +49,45 @@
     "reference": "https://www.rfc-editor.org/rfc/rfc5321#section-5.1"
   },
   {
+    "id": "MX-005",
+    "title": "Parent has MX, subdomain has nothing",
+    "input": {
+      "domain": "team.example.test",
+      "dns": "NOERROR",
+      "mx": [],
+      "a": [],
+      "aaaa": [],
+      "parent": {
+        "domain": "example.test",
+        "mx": [
+          "10 mail.example.test."
+        ]
+      }
+    },
+    "expected": "No mail route for team.example.test. The parent domain's MX does not apply to a subdomain.",
+    "reference": "https://www.rfc-editor.org/rfc/rfc5321#section-5.1"
+  },
+  {
+    "id": "MX-006",
+    "title": "Subdomain has its own address, parent has MX",
+    "input": {
+      "domain": "team.example.test",
+      "dns": "NOERROR",
+      "mx": [],
+      "a": [
+        "192.0.2.20"
+      ],
+      "parent": {
+        "domain": "example.test",
+        "mx": [
+          "10 mail.example.test."
+        ]
+      }
+    },
+    "expected": "Attempt implicit MX delivery to team.example.test's own address, not the parent's MX. Acceptance is unknown.",
+    "reference": "https://www.rfc-editor.org/rfc/rfc5321#section-5.1"
+  },
+  {
     "id": "AUTH-001",
     "title": "Authenticated mail in spam",
     "input": {
